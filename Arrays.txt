@@ -1,0 +1,219 @@
+
+Here are the Top 10 Array Programs commonly asked in real-time interviews — with logic and example code (in Python) avoiding built-ins.
+
+---
+
+## 1. Reverse an Array (without using reverse() or slicing)
+
+**Question:** Reverse the given array in-place.
+
+**Example:**
+
+
+arr = [1, 2, 3, 4, 5]
+
+# logic
+start = 0
+end = len(arr) - 1
+while start < end:
+    arr[start], arr[end] = arr[end], arr[start]
+    start += 1
+    end -= 1
+
+print(arr)  # [5, 4, 3, 2, 1]
+
+
+---
+
+## 2. Find Maximum and Minimum Element
+
+**Question:** Find the largest and smallest element in the array without using `max()` or `min()`.
+
+**Example:**
+
+
+arr = [10, 4, 2, 8, 6]
+
+max_num = arr[0]
+min_num = arr[0]
+
+for num in arr:
+    if num > max_num:
+        max_num = num
+    if num < min_num:
+        min_num = num
+
+print("Max:", max_num)
+print("Min:", min_num)
+```
+
+---
+
+## 3. Remove Duplicates from Array
+
+**Question:** Remove duplicates without using `set()` or `dict`.
+
+**Example:**
+
+
+arr = [1, 2, 2, 3, 4, 4, 5]
+unique = []
+
+for i in arr:
+    is_duplicate = False
+    for j in unique:
+        if i == j:
+            is_duplicate = True
+            break
+    if not is_duplicate:
+        unique.append(i)
+
+print(unique)  # [1, 2, 3, 4, 5]
+
+
+---
+
+## 4. Left Rotate an Array by One
+
+**Example:**
+
+
+arr = [1, 2, 3, 4, 5]
+temp = arr[0]
+
+for i in range(len(arr)-1):
+    arr[i] = arr[i+1]
+
+arr[-1] = temp
+print(arr)  # [2, 3, 4, 5, 1]
+
+
+---
+
+## 5. Right Rotate an Array by K positions
+
+**Example:**
+
+
+arr = [1, 2, 3, 4, 5]
+k = 2
+n = len(arr)
+
+for i in range(k):
+    temp = arr[-1]
+    for j in range(n-1, 0, -1):
+        arr[j] = arr[j-1]
+    arr[0] = temp
+
+print(arr)  # [4, 5, 1, 2, 3]
+
+
+---
+
+## 6. Find the Sum of All Elements
+
+**Example:**
+
+
+arr = [2, 4, 6, 8]
+total = 0
+
+for i in arr:
+    total += i
+
+print(total)  # 20
+
+
+---
+
+## 7. Second Largest Element
+
+**Question:** Find the 2nd largest element without sorting or built-ins.
+
+**Example:**
+
+
+arr = [10, 20, 4, 45, 99]
+first = second = -999999
+
+for num in arr:
+    if num > first:
+        second = first
+        first = num
+    elif num > second and num != first:
+        second = num
+
+print("Second largest:", second)  # 45
+
+
+---
+
+## 8. Search an Element (Linear Search)
+
+**Example:**
+
+
+arr = [10, 20, 30, 40, 50]
+x = 30
+found = False
+
+for i in range(len(arr)):
+    if arr[i] == x:
+        print(f"Element found at index {i}")
+        found = True
+        break
+
+if not found:
+    print("Element not found")
+
+
+---
+
+##  9. Count Frequency of Each Element
+
+**Example:**
+
+
+arr = [1, 2, 2, 3, 3, 3, 4]
+visited = [False]*len(arr)
+
+for i in range(len(arr)):
+    if visited[i]:
+        continue
+    count = 1
+    for j in range(i+1, len(arr)):
+        if arr[i] == arr[j]:
+            visited[j] = True
+            count += 1
+    print(arr[i], "occurs", count, "times")
+
+
+---
+
+##  10. Sort an Array (without sort(), using Bubble Sort)
+
+**Example:**
+
+
+arr = [5, 3, 8, 4, 2]
+n = len(arr)
+
+for i in range(n):
+    for j in range(0, n-i-1):
+        if arr[j] > arr[j+1]:
+            arr[j], arr[j+1] = arr[j+1], arr[j]
+
+print(arr)  # [2, 3, 4, 5, 8]
+
+
+---
+
+### Bonus Tips for Interviews:
+
+* Practice **dry running** each program by hand.
+* Be ready to **analyze time complexity (O(n), O(n²), etc.)**.
+* Avoid built-ins unless interviewer allows them.
+* Use consistent variable naming and clean loops.
+
+---
+

@@ -1,0 +1,219 @@
+Frequently asked in real-time interviews, **without using built-in string functions** (like `reverse()`, `split()`, etc.).
+
+Here’s a list of **classic and practical string coding problems** along with explanations and sample code (in **Python**, but logic applies to any language like C/C++/Java).
+
+---
+
+##  Top 10 String Programs (Without Built-in Functions)
+
+---
+
+### 1️ Reverse a String**
+
+**Question:** Reverse a string without using built-in reverse functions.
+
+
+def reverse_string(s):
+    rev = ''
+    for i in range(len(s)-1, -1, -1):
+        rev += s[i]
+    return rev
+
+print(reverse_string("hello"))  # Output: olleh
+
+
+---
+
+### 2️ Check Palindrome**
+
+**Question:** Check if a string reads the same forward and backward.
+
+
+def is_palindrome(s):
+    n = len(s)
+    for i in range(n // 2):
+        if s[i] != s[n - i - 1]:
+            return False
+    return True
+
+print(is_palindrome("madam"))  # Output: True
+
+
+---
+
+### 3 Count Vowels and Consonants**
+
+**Question:** Count number of vowels and consonants in a string.
+
+
+def count_vowels_consonants(s):
+    vowels = "aeiouAEIOU"
+    v_count = c_count = 0
+    for ch in s:
+        if ('a' <= ch <= 'z') or ('A' <= ch <= 'Z'):
+            if ch in vowels:
+                v_count += 1
+            else:
+                c_count += 1
+    return v_count, c_count
+
+print(count_vowels_consonants("HelloWorld"))  # (3, 7)
+
+
+---
+
+### 4 Find Frequency of Each Character**
+
+**Question:** Print frequency of each character in a string.
+
+def char_frequency(s):
+    freq = {}
+    for ch in s:
+        if ch not in freq:
+            freq[ch] = 1
+        else:
+            freq[ch] += 1
+    return freq
+
+print(char_frequency("banana"))  # {'b':1, 'a':3, 'n':2}
+
+
+---
+
+### 5 Remove Duplicates from String**
+
+**Question:** Remove duplicate characters from a string.
+
+
+def remove_duplicates(s):
+    result = ''
+    for ch in s:
+        if ch not in result:
+            result += ch
+    return result
+
+print(remove_duplicates("programming"))  # "progamin"
+
+
+---
+
+### 6 Find First Non-Repeating Character**
+
+**Question:** Find first non-repeating character in a string.
+
+
+def first_non_repeating(s):
+    for i in range(len(s)):
+        count = 0
+        for j in range(len(s)):
+            if s[i] == s[j] and i != j:
+                count += 1
+                break
+        if count == 0:
+            return s[i]
+    return None
+
+print(first_non_repeating("swiss"))  # "w"
+
+
+---
+
+### 7 Check if Two Strings are Anagrams**
+
+**Question:** Check whether two strings are anagrams of each other.
+
+
+def are_anagrams(s1, s2):
+    if len(s1) != len(s2):
+        return False
+    for ch in s1:
+        count1 = count2 = 0
+        for c in s1:
+            if c == ch:
+                count1 += 1
+        for c in s2:
+            if c == ch:
+                count2 += 1
+        if count1 != count2:
+            return False
+    return True
+
+print(are_anagrams("listen", "silent"))  # True
+
+
+---
+
+### 8 Count Words in a String**
+
+**Question:** Count number of words without using `split()`.
+
+
+def count_words(s):
+    count = 0
+    in_word = False
+    for ch in s:
+        if ch != ' ' and not in_word:
+            count += 1
+            in_word = True
+        elif ch == ' ':
+            in_word = False
+    return count
+
+print(count_words("hello world this is test"))  # 5
+
+
+---
+
+### 9 Reverse Each Word in a String**
+
+**Question:** Reverse each word of a sentence manually.
+
+
+def reverse_each_word(s):
+    result = ''
+    word = ''
+    for ch in s + ' ':
+        if ch != ' ':
+            word += ch
+        else:
+            for i in range(len(word)-1, -1, -1):
+                result += word[i]
+            result += ' '
+            word = ''
+    return result.strip()
+
+print(reverse_each_word("hello world"))  # "olleh dlrow"
+
+
+---
+
+### 10 Check Substring Without Using `in` or `find()`**
+
+**Question:** Check if one string is a substring of another.
+
+
+def is_substring(s, sub):
+    for i in range(len(s) - len(sub) + 1):
+        match = True
+        for j in range(len(sub)):
+            if s[i + j] != sub[j]:
+                match = False
+                break
+        if match:
+            return True
+    return False
+
+print(is_substring("helloworld", "world"))  # True
+
+
+---
+
+## Bonus Tips for Interviews
+
+* Avoid built-ins like `reversed()`, `split()`, `replace()`, etc.
+* Emphasize **logic** and **character-by-character manipulation**.
+* Practice both **time** and **space** complexity discussion.
+
+---
+
+
